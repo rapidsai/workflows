@@ -400,7 +400,6 @@ jobs:
   # TODO: remove 'nx-cugraph' when 26.12 release is complete
   nx-cugraph-build:
     needs: [get-run-info]
-    # nx-cugraph is not built on the `main` branch
     if: ${{ inputs.rapids_branch != 'main' && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
