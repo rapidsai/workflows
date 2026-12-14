@@ -35,7 +35,7 @@ jobs:
   get-run-info:
     uses: ./.github/workflows/get-run-info.yaml
     secrets:
-      WORKFLOW_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
+      NIGHTLY_APP_PRIVATE_KEY: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
     with:
       rapids_branch: "${{ inputs.rapids_branch }}"
       repos: >-
@@ -66,8 +66,8 @@ jobs:
         with:
           owner: rapidsai
           repo: rmm
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -84,8 +84,8 @@ jobs:
         with:
           owner: rapidsai
           repo: rmm
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -102,8 +102,8 @@ jobs:
         with:
           owner: rapidsai
           repo: rapids-cmake
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -120,8 +120,8 @@ jobs:
         with:
           owner: rapidsai
           repo: kvikio
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -138,8 +138,8 @@ jobs:
         with:
           owner: rapidsai
           repo: kvikio
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -155,8 +155,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cudf
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -173,8 +173,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cudf
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -191,8 +191,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: raft
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -209,8 +209,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: raft
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -227,8 +227,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cuvs
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -245,8 +245,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cuvs
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -262,8 +262,8 @@ jobs:
         with:
           owner: rapidsai
           repo: nvforest
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -280,8 +280,8 @@ jobs:
         with:
           owner: rapidsai
           repo: nvforest
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -298,8 +298,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cuml
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -316,8 +316,8 @@ jobs:
         with:
           owner: NVIDIA
           repo: cuml
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -334,8 +334,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cugraph
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -352,8 +352,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cugraph
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -370,8 +370,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cugraph-gnn
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -388,8 +388,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cugraph-gnn
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -407,8 +407,8 @@ jobs:
         with:
           owner: rapidsai
           repo: nx-cugraph
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -426,8 +426,8 @@ jobs:
         with:
           owner: rapidsai
           repo: nx-cugraph
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -444,8 +444,8 @@ jobs:
         with:
           owner: rapidsai
           repo: dask-cuda
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -462,8 +462,8 @@ jobs:
         with:
           owner: rapidsai
           repo: dask-cuda
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -480,8 +480,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cucim
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -498,8 +498,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cucim
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -516,8 +516,8 @@ jobs:
         with:
           owner: rapidsai
           repo: cugraph-docs
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -534,8 +534,8 @@ jobs:
         with:
           owner: rapidsai
           repo: ucxx
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).ucxx-branch }}
           wait_interval: 120
@@ -552,8 +552,8 @@ jobs:
         with:
           owner: rapidsai
           repo: ucxx
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).ucxx-branch }}
           wait_interval: 120
@@ -570,8 +570,8 @@ jobs:
         with:
           owner: rapidsai
           repo: rapidsmpf
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -588,8 +588,8 @@ jobs:
         with:
           owner: rapidsai
           repo: rapidsmpf
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -619,8 +619,8 @@ jobs:
         with:
           owner: rapidsai
           repo: integration
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: build.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -639,8 +639,8 @@ jobs:
         with:
           owner: rapidsai
           repo: integration
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: test.yaml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
@@ -662,8 +662,8 @@ jobs:
         with:
           owner: rapidsai
           repo: docker
-          github_token: ${{ secrets.WORKFLOW_TOKEN }}
-          github_user: GPUtester
+          app_client_id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
+          app_private_key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
           workflow_file_name: publish.yml
           ref: ${{ fromJSON(needs.get-run-info.outputs.obj).branch }}
           wait_interval: 120
