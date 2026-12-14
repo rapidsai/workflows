@@ -14,8 +14,8 @@ on:
         description: "A JSON object which includes the relevant information for a particular workflow run."
         value: ${{ jobs.run.outputs.obj }}
     secrets:
-      NIGHTLY_APP_PRIVATE_KEY:
-        description: "Private key of the nightly GitHub App; its client ID is the NIGHTLY_APP_CLIENT_ID variable."
+      RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY:
+        description: "Private key of the rapids-build-dispatcher GitHub App; its client ID is the RAPIDS_BUILD_DISPATCHER_CLIENT_ID variable."
         required: true
 
 # The output object looks like this:
@@ -59,16 +59,16 @@ jobs:
         id: rapidsai-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          client-id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
-          private-key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.RAPIDS_BUILD_DISPATCHER_CLIENT_ID }}
+          private-key: ${{ secrets.RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY }}
           owner: rapidsai
           permission-contents: read
       - name: Mint NVIDIA token
         id: nvidia-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          client-id: ${{ vars.NIGHTLY_APP_CLIENT_ID }}
-          private-key: ${{ secrets.NIGHTLY_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.RAPIDS_BUILD_DISPATCHER_CLIENT_ID }}
+          private-key: ${{ secrets.RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY }}
           owner: NVIDIA
           permission-contents: read
       - name: Get Run Info
