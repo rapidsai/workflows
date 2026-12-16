@@ -94,7 +94,7 @@ jobs:
           wait_workflow: true
   rapids-cmake-tests:
     # Hold the rapids-cmake tests back until later and avoid the main wave of builds.
-    needs: [get-run-info, integration-build]
+    needs: [get-run-info, cuml-build]
     if: ${{ !cancelled() && inputs.run_tests }}
     runs-on: ubuntu-latest
     steps:
