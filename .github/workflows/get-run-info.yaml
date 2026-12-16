@@ -14,7 +14,8 @@ on:
         description: "A JSON object which includes the relevant information for a particular workflow run."
         value: ${{ jobs.run.outputs.obj }}
     secrets:
-      WORKFLOW_TOKEN:
+      RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY:
+        description: "Private key of the rapids-build-dispatcher GitHub App; its client ID is the RAPIDS_BUILD_DISPATCHER_CLIENT_ID variable."
         required: true
 
 # The output object looks like this:
@@ -51,13 +52,31 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       obj: ${{ steps.get-obj.outputs.obj }}
-    env:
-      GH_TOKEN: ${{secrets.WORKFLOW_TOKEN}}
     steps:
+      # The repositories span two organizations, and an installation token
+      # covers one, so mint one read-only token per organization.
+      - name: Mint rapidsai token
+        id: rapidsai-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RAPIDS_BUILD_DISPATCHER_CLIENT_ID }}
+          private-key: ${{ secrets.RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY }}
+          owner: rapidsai
+          permission-contents: read
+      - name: Mint NVIDIA token
+        id: nvidia-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RAPIDS_BUILD_DISPATCHER_CLIENT_ID }}
+          private-key: ${{ secrets.RAPIDS_BUILD_DISPATCHER_PRIVATE_KEY }}
+          owner: NVIDIA
+          permission-contents: read
       - name: Get Run Info
         id: get-obj
         env:
           INPUTS_CONTEXT: ${{ toJson(inputs) }}
+          RAPIDSAI_TOKEN: ${{ steps.rapidsai-token.outputs.token }}
+          NVIDIA_TOKEN: ${{ steps.nvidia-token.outputs.token }}
           RAPIDS_BRANCH: ${{ inputs.rapids_branch }}
           REPOS: ${{ inputs.repos }}
         run: |
@@ -94,7 +113,15 @@ jobs:
               export BRANCH
             fi
 
-            SHA=$(gh api -q '.commit.sha' "repos/${REPO}/branches/${BRANCH}")
+            case "${REPO%%/*}" in
+              rapidsai) GH_TOKEN="${RAPIDSAI_TOKEN}" ;;
+              NVIDIA) GH_TOKEN="${NVIDIA_TOKEN}" ;;
+              *)
+                echo "::error::No App token for the organization of ${REPO}"
+                exit 1
+                ;;
+            esac
+            SHA=$(GH_TOKEN="${GH_TOKEN}" gh api -q '.commit.sha' "repos/${REPO}/branches/${BRANCH}")
             export SHA
 
             # shellcheck disable=SC2034
